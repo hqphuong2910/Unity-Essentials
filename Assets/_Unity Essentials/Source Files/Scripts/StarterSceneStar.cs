@@ -7,19 +7,20 @@ public class StarterSceneStar : MonoBehaviour
 
     [Header("Motion Settings")]
     public float rotationSpeed = 100f; // Rotation speed in degrees per second
+
     public float bobbingAmount = 0.5f; // Amplitude of bobbing motion
     public float bobbingSpeed = 2f; // Speed of bobbing motion
 
     private Vector3 startPosition;
-    private float timer; 
+    private float timer;
 
-    void Start()
+    private void Start()
     {
         // Remember the original position of the GameObject
         startPosition = transform.position;
     }
 
-    void Update()
+    private void Update()
     {
         // Rotate the object around its up axis
         transform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
@@ -30,7 +31,7 @@ public class StarterSceneStar : MonoBehaviour
         transform.position = new Vector3(transform.position.x, newY, transform.position.z);
     }
 
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         // Check if the colliding object has the "Player" tag
         if (other.CompareTag("Player"))
@@ -43,7 +44,6 @@ public class StarterSceneStar : MonoBehaviour
 
             // Destroy the star
             Destroy(gameObject);
-
         }
     }
 }

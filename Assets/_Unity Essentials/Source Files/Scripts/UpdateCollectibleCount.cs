@@ -1,12 +1,12 @@
-using UnityEngine;
-using TMPro;
 using System; // Required for Type handling
+using TMPro;
+using UnityEngine;
 
 public class UpdateCollectibleCount : MonoBehaviour
 {
     private TextMeshProUGUI collectibleText; // Reference to the TextMeshProUGUI component
 
-    void Start()
+    private void Start()
     {
         collectibleText = GetComponent<TextMeshProUGUI>();
         if (collectibleText == null)
@@ -17,7 +17,7 @@ public class UpdateCollectibleCount : MonoBehaviour
         UpdateCollectibleDisplay(); // Initial update on start
     }
 
-    void Update()
+    private void Update()
     {
         UpdateCollectibleDisplay();
     }

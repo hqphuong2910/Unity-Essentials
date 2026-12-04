@@ -1,7 +1,6 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
-
 
 public class CheckCodeEntered : MonoBehaviour
 {
@@ -10,8 +9,7 @@ public class CheckCodeEntered : MonoBehaviour
     public AudioSource correctSound; // Reference to the Audio Source
     public AudioSource incorrectSound; // Reference to the Audio Source
 
-
-    void Start()
+    private void Start()
     {
         // Add listener for when the value of the text in the input field changes
         codeInputField.onValueChanged.AddListener(OnInputFieldChanged);
@@ -66,7 +64,7 @@ public class CheckCodeEntered : MonoBehaviour
         }
     }
 
-        // Coroutine for shaking the input field
+    // Coroutine for shaking the input field
     private IEnumerator ShakeInputField(float duration, float magnitude)
     {
         Vector3 originalPosition = codeInputField.transform.localPosition;

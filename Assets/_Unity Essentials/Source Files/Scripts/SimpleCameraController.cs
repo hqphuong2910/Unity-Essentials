@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,10 +18,10 @@ public class SimpleCameraController : MonoBehaviour
         lookAction.Enable();
     }
 
-    void Update()
+    private void Update()
     {
         Vector2 moveInput = moveAction.ReadValue<Vector2>();
-        
+
         // Movement
         float moveForward = moveInput.y * moveSpeed * Time.deltaTime;
         // Translate only on the X-Z plane (global Y remains unchanged)
@@ -41,7 +40,7 @@ public class SimpleCameraController : MonoBehaviour
 
         transform.localEulerAngles = new Vector3(rotationX, transform.localEulerAngles.y, 0);
     }
-    
+
     private void OnDisable()
     {
         moveAction.Disable();

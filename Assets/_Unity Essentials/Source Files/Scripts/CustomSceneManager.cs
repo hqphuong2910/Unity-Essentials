@@ -20,7 +20,7 @@ public class CustomSceneManager : MonoBehaviour
             // If instance already exists and it's not this, then destroy this to enforce the singleton.
             Destroy(gameObject);
         }
-        
+
         // Set this to not be destroyed when reloading scene
         DontDestroyOnLoad(gameObject);
     }
@@ -34,7 +34,6 @@ public class CustomSceneManager : MonoBehaviour
             LoadScene(0);
         }
     }
-
 
     // General method to load scenes based on build index
     private void LoadScene(int sceneIndex)

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,12 +5,14 @@ public class PlayerController2D : MonoBehaviour
 {
     // Public variables
     public float speed = 5f; // The speed at which the player moves
+
     public bool canMoveDiagonally = true; // Controls whether the player can move diagonally
-    
+
     public InputActionReference moveAction;
 
-    // Private variables 
+    // Private variables
     private Rigidbody2D rb; // Reference to the Rigidbody2D component attached to the player
+
     private Vector2 movement; // Stores the direction of player movement
     private bool isMovingHorizontally = true; // Flag to track if the player is moving horizontally
 
@@ -20,7 +21,7 @@ public class PlayerController2D : MonoBehaviour
         moveAction.action.Enable();
     }
 
-    void Start()
+    private void Start()
     {
         // Initialize the Rigidbody2D component
         rb = GetComponent<Rigidbody2D>();
@@ -28,11 +29,11 @@ public class PlayerController2D : MonoBehaviour
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
     }
 
-    void Update()
+    private void Update()
     {
         // Get player input from keyboard or controller
         Vector2 moveInput = moveAction.action.ReadValue<Vector2>();
-        
+
         float horizontalInput = moveInput.x;
         float verticalInput = moveInput.y;
 
@@ -70,13 +71,13 @@ public class PlayerController2D : MonoBehaviour
         }
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
         // Apply movement to the player in FixedUpdate for physics consistency
         rb.linearVelocity = movement * speed;
     }
 
-    void RotatePlayer(float x, float y)
+    private void RotatePlayer(float x, float y)
     {
         // If there is no input, do not rotate the player
         if (x == 0 && y == 0) return;

@@ -1,6 +1,6 @@
-﻿using UnityEngine;
-using Unity.Tutorials.Core.Editor;
+﻿using Unity.Tutorials.Core.Editor;
 using UnityEditor;
+using UnityEngine;
 
 namespace Unity.Tutorials
 {
@@ -53,7 +53,7 @@ namespace Unity.Tutorials
 
         public void StartTutorial(Tutorial tutorial)
         {
-            TutorialWindowUtils.StartTutorial(tutorial);            
+            TutorialWindowUtils.StartTutorial(tutorial);
         }
     }
 }

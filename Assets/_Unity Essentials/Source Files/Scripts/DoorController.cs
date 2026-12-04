@@ -13,6 +13,5 @@ public class DoorController : MonoBehaviour
     {
         Debug.Log("Open the door");
         doorAnimator.SetTrigger("Door_Open");
-        
     }
 }

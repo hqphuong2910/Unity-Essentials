@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class ActivateObjectAfterDelay : MonoBehaviour
 {
@@ -7,7 +7,7 @@ public class ActivateObjectAfterDelay : MonoBehaviour
     public float delay = 5.0f;
 
     // Use this for initialization
-    void Start()
+    private void Start()
     {
         // Start the coroutine
         StartCoroutine(ActivationRoutine());
