@@ -2,38 +2,32 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.Tutorials
-{
+namespace Unity.Tutorials {
+
     /// <summary>
     /// Implement your Tutorial callbacks here.
     /// </summary>
-    public class TutorialCallbacks : ScriptableObject
-    {
+    public class TutorialCallbacks : ScriptableObject {
         public GameObject TokenToSelect;
 
         /// <summary>
         /// Selects a GameObject in the scene, marking it as the active object for selection
         /// </summary>
         /// <param name="futureObjectReference"></param>
-        public void SelectSpawnedGameObject(FutureObjectReference futureObjectReference)
-        {
+        public void SelectSpawnedGameObject(FutureObjectReference futureObjectReference) {
             if (futureObjectReference.SceneObjectReference == null) { return; }
             SelectGameObject(futureObjectReference.SceneObjectReference.ReferencedObjectAsGameObject);
         }
 
-        public void SelectGameObject(GameObject gameObject)
-        {
+        public void SelectGameObject(GameObject gameObject) {
             if (!gameObject) { return; }
             Selection.activeObject = gameObject;
         }
 
-        public void SelectToken()
-        {
-            if (!TokenToSelect)
-            {
+        public void SelectToken() {
+            if (!TokenToSelect) {
                 TokenToSelect = GameObject.FindGameObjectWithTag("TutorialRequirement");
-                if (!TokenToSelect)
-                {
+                if (!TokenToSelect) {
                     Debug.LogErrorFormat("A TokenInstance with the tag '{0}' must be in the scene in order to make this tutorial work properly. Please add the tag {0} to one of your tokens in the scene", "TutorialRequirement");
                     return;
                 }
@@ -41,18 +35,15 @@ namespace Unity.Tutorials
             SelectGameObject(TokenToSelect);
         }
 
-        public void SelectMoveTool()
-        {
+        public void SelectMoveTool() {
             Tools.current = Tool.Move;
         }
 
-        public void SelectRotateTool()
-        {
+        public void SelectRotateTool() {
             Tools.current = Tool.Rotate;
         }
 
-        public void StartTutorial(Tutorial tutorial)
-        {
+        public void StartTutorial(Tutorial tutorial) {
             TutorialWindowUtils.StartTutorial(tutorial);
         }
     }

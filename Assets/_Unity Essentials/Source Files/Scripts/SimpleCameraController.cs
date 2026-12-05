@@ -1,8 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class SimpleCameraController : MonoBehaviour
-{
+public class SimpleCameraController : MonoBehaviour {
     public float moveSpeed = 3.0f;           // Movement speed
     public float rotationSpeed = 100.0f;      // Rotation speed for A/D keys in degrees per second
     public float mouseSensitivity = 1.0f;    // Mouse look sensitivity
@@ -12,14 +11,12 @@ public class SimpleCameraController : MonoBehaviour
 
     private float rotationX = 0.0f;          // Rotation around the X axis (up and down look)
 
-    private void OnEnable()
-    {
+    private void OnEnable() {
         moveAction.Enable();
         lookAction.Enable();
     }
 
-    private void Update()
-    {
+    private void Update() {
         Vector2 moveInput = moveAction.ReadValue<Vector2>();
 
         // Movement
@@ -41,8 +38,7 @@ public class SimpleCameraController : MonoBehaviour
         transform.localEulerAngles = new Vector3(rotationX, transform.localEulerAngles.y, 0);
     }
 
-    private void OnDisable()
-    {
+    private void OnDisable() {
         moveAction.Disable();
         lookAction.Disable();
     }

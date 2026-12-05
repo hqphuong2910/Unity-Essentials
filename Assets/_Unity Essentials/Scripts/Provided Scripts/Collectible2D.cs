@@ -1,21 +1,17 @@
 using UnityEngine;
 
-public class Collectible2D : MonoBehaviour
-{
+public class Collectible2D : MonoBehaviour {
     public float rotationSpeed = 0.5f;
     public GameObject onCollectEffect;
 
     // Update is called once per frame
-    private void Update()
-    {
+    private void Update() {
         transform.Rotate(0, 0, rotationSpeed);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
+    private void OnTriggerEnter2D(Collider2D other) {
         // Check if the other object has a PlayerController2D component
-        if (other.GetComponent<PlayerController2D>() != null)
-        {
+        if (other.GetComponent<PlayerController2D>() != null) {
             // Destroy the collectible
             Destroy(gameObject);
 

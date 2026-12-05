@@ -1,7 +1,7 @@
 using UnityEngine;
 
-public class StarterSceneStar : MonoBehaviour
-{
+public class StarterSceneStar : MonoBehaviour {
+
     [Header("Effects")]
     public GameObject particleEffectPrefab; // Assign particle system prefab in Inspector
 
@@ -14,14 +14,12 @@ public class StarterSceneStar : MonoBehaviour
     private Vector3 startPosition;
     private float timer;
 
-    private void Start()
-    {
+    private void Start() {
         // Remember the original position of the GameObject
         startPosition = transform.position;
     }
 
-    private void Update()
-    {
+    private void Update() {
         // Rotate the object around its up axis
         transform.Rotate(Vector3.forward, rotationSpeed * Time.deltaTime);
 
@@ -31,14 +29,11 @@ public class StarterSceneStar : MonoBehaviour
         transform.position = new Vector3(transform.position.x, newY, transform.position.z);
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
+    private void OnTriggerEnter(Collider other) {
         // Check if the colliding object has the "Player" tag
-        if (other.CompareTag("Player"))
-        {
+        if (other.CompareTag("Player")) {
             // Instantiate the particle effect
-            if (particleEffectPrefab != null)
-            {
+            if (particleEffectPrefab != null) {
                 Instantiate(particleEffectPrefab, transform.position, Quaternion.identity);
             }
 

@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 /// Moves forward/backward and rotates with WASD/Arrow keys.
 /// </summary>
 [RequireComponent(typeof(Rigidbody))]
-public class PlayerController : MonoBehaviour
-{
+public class PlayerController : MonoBehaviour {
+
     [Tooltip("Forward/back speed (units/sec).")]
     public float speed = 5.0f;
 
@@ -15,14 +15,12 @@ public class PlayerController : MonoBehaviour
 
     private Rigidbody rb;
 
-    private void Start()
-    {
+    private void Start() {
         rb = GetComponent<Rigidbody>();
         if (rb == null) Debug.LogWarning("PlayerController needs a Rigidbody.");
     }
 
-    private void FixedUpdate()
-    {
+    private void FixedUpdate() {
         Vector2 moveInput = Vector2.zero;
 
         // Forward/backward

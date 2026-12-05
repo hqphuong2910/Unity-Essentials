@@ -2,21 +2,17 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-public class CustomSceneManager : MonoBehaviour
-{
+public class CustomSceneManager : MonoBehaviour {
+
     // Static reference to the instance of our SceneManager
     public static CustomSceneManager instance;
 
-    private void Awake()
-    {
+    private void Awake() {
         // Check if instance already exists
-        if (instance == null)
-        {
+        if (instance == null) {
             // If not, set instance to this
             instance = this;
-        }
-        else if (instance != this)
-        {
+        } else if (instance != this) {
             // If instance already exists and it's not this, then destroy this to enforce the singleton.
             Destroy(gameObject);
         }
@@ -25,19 +21,16 @@ public class CustomSceneManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private void Update()
-    {
+    private void Update() {
         // Check if the user is on a non-main scene and presses the Escape key
-        if (SceneManager.GetActiveScene().buildIndex != 0 && Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
+        if (SceneManager.GetActiveScene().buildIndex != 0 && Keyboard.current.escapeKey.wasPressedThisFrame) {
             // Load the main scene (assuming the main scene is at build index 0)
             LoadScene(0);
         }
     }
 
     // General method to load scenes based on build index
-    private void LoadScene(int sceneIndex)
-    {
+    private void LoadScene(int sceneIndex) {
         SceneManager.LoadScene(sceneIndex);
     }
 }

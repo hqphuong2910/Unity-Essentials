@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController2D : MonoBehaviour
-{
+public class PlayerController2D : MonoBehaviour {
+
     // Public variables
     public float speed = 5f; // The speed at which the player moves
 
@@ -16,21 +16,18 @@ public class PlayerController2D : MonoBehaviour
     private Vector2 movement; // Stores the direction of player movement
     private bool isMovingHorizontally = true; // Flag to track if the player is moving horizontally
 
-    private void OnEnable()
-    {
+    private void OnEnable() {
         moveAction.action.Enable();
     }
 
-    private void Start()
-    {
+    private void Start() {
         // Initialize the Rigidbody2D component
         rb = GetComponent<Rigidbody2D>();
         // Prevent the player from rotating
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;
     }
 
-    private void Update()
-    {
+    private void Update() {
         // Get player input from keyboard or controller
         Vector2 moveInput = moveAction.action.ReadValue<Vector2>();
 
@@ -38,47 +35,36 @@ public class PlayerController2D : MonoBehaviour
         float verticalInput = moveInput.y;
 
         // Check if diagonal movement is allowed
-        if (canMoveDiagonally)
-        {
+        if (canMoveDiagonally) {
             // Set movement direction based on input
             movement = new Vector2(horizontalInput, verticalInput);
             // Optionally rotate the player based on movement direction
             RotatePlayer(horizontalInput, verticalInput);
-        }
-        else
-        {
+        } else {
             // Determine the priority of movement based on input
-            if (horizontalInput != 0)
-            {
+            if (horizontalInput != 0) {
                 isMovingHorizontally = true;
-            }
-            else if (verticalInput != 0)
-            {
+            } else if (verticalInput != 0) {
                 isMovingHorizontally = false;
             }
 
             // Set movement direction and optionally rotate the player
-            if (isMovingHorizontally)
-            {
+            if (isMovingHorizontally) {
                 movement = new Vector2(horizontalInput, 0);
                 RotatePlayer(horizontalInput, 0);
-            }
-            else
-            {
+            } else {
                 movement = new Vector2(0, verticalInput);
                 RotatePlayer(0, verticalInput);
             }
         }
     }
 
-    private void FixedUpdate()
-    {
+    private void FixedUpdate() {
         // Apply movement to the player in FixedUpdate for physics consistency
         rb.linearVelocity = movement * speed;
     }
 
-    private void RotatePlayer(float x, float y)
-    {
+    private void RotatePlayer(float x, float y) {
         // If there is no input, do not rotate the player
         if (x == 0 && y == 0) return;
 
@@ -88,8 +74,7 @@ public class PlayerController2D : MonoBehaviour
         transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 
-    private void OnDisable()
-    {
+    private void OnDisable() {
         moveAction.action.Disable();
     }
 }
